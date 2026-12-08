@@ -1,0 +1,267 @@
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum UserRole {
+  ADMIN
+  FLEET_MANAGER
+  DISPATCHER
+  DRIVER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum VehicleType {
+  CAR
+  VAN
+  TRUCK
+  MOTORCYCLE
+  OTHER
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  ASSIGNED
+  IN_MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+enum DriverStatus {
+  AVAILABLE
+  ASSIGNED
+  ON_LEAVE
+  INACTIVE
+}
+
+enum DeliveryStatus {
+  PENDING
+  ASSIGNED
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+  FAILED
+}
+
+enum TrackingEventType {
+  LOCATION_UPDATE
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  EXCEPTION
+}
+
+enum NotificationType {
+  DELIVERY_UPDATE
+  ASSIGNMENT
+  SYSTEM
+  ALERT
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  IN_APP
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  READ
+}
+
+// ==========================================
+// USERS
+// ==========================================
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  firstName    String
+  lastName     String
+  email        String     @unique
+  passwordHash String
+  phone        String?
+  role         UserRole   @default(DISPATCHER)
+  status       UserStatus @default(ACTIVE)
+
+  driver        Driver?
+  notifications Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([role])
+  @@index([status])
+}
+
+// ==========================================
+// VEHICLES
+// ==========================================
+
+model Vehicle {
+  id                 String        @id @default(uuid()) @db.Uuid
+  registrationNumber String        @unique
+  make               String
+  model              String
+  year               Int?
+  type               VehicleType
+  status             VehicleStatus @default(AVAILABLE)
+  capacity           Float?
+  color              String?
+
+  deliveries Delivery[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([type])
+}
+
+// ==========================================
+// DRIVERS
+// ==========================================
+
+model Driver {
+  id            String       @id @default(uuid()) @db.Uuid
+  userId        String?      @unique @db.Uuid
+  licenseNumber String       @unique
+  licenseExpiry DateTime?
+  status        DriverStatus @default(AVAILABLE)
+
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  deliveries Delivery[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
+
+// ==========================================
+// CUSTOMERS
+// ==========================================
+
+model Customer {
+  id        String  @id @default(uuid()) @db.Uuid
+  firstName String
+  lastName  String
+  email     String?
+  phone     String
+
+  deliveries Delivery[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([phone])
+}
+
+// ==========================================
+// DELIVERIES
+// ==========================================
+
+model Delivery {
+  id          String         @id @default(uuid()) @db.Uuid
+  reference   String         @unique
+  description String?
+  status      DeliveryStatus @default(PENDING)
+
+  customerId String  @db.Uuid
+  driverId   String? @db.Uuid
+  vehicleId  String? @db.Uuid
+
+  pickupAddress   String
+  pickupLatitude  Float?
+  pickupLongitude Float?
+
+  deliveryAddress   String
+  deliveryLatitude  Float?
+  deliveryLongitude Float?
+
+  scheduledAt DateTime?
+  pickedUpAt  DateTime?
+  deliveredAt DateTime?
+
+  customer Customer @relation(fields: [customerId], references: [id])
+  driver   Driver?  @relation(fields: [driverId], references: [id], onDelete: SetNull)
+  vehicle  Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+
+  trackingRecords TrackingRecord[]
+  notifications   Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([customerId])
+  @@index([driverId])
+  @@index([vehicleId])
+  @@index([scheduledAt])
+}
+
+// ==========================================
+// TRACKING
+// ==========================================
+
+model TrackingRecord {
+  id         String            @id @default(uuid()) @db.Uuid
+  deliveryId String            @db.Uuid
+  eventType  TrackingEventType
+
+  latitude  Float?
+  longitude Float?
+  location  String?
+  notes     String?
+
+  delivery Delivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+
+  recordedAt DateTime @default(now())
+
+  @@index([deliveryId, recordedAt])
+  @@index([eventType])
+}
+
+// ==========================================
+// NOTIFICATIONS
+// ==========================================
+
+model Notification {
+  id         String  @id @default(uuid()) @db.Uuid
+  userId     String  @db.Uuid
+  deliveryId String? @db.Uuid
+
+  title   String
+  message String
+  type    NotificationType
+  channel NotificationChannel @default(IN_APP)
+  status  NotificationStatus  @default(PENDING)
+
+  readAt DateTime?
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  delivery Delivery? @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, status])
+  @@index([deliveryId])
+}
