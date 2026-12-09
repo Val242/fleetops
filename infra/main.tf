@@ -1,10 +1,18 @@
+module "kops_route53" {
+  source = "./modules/route53"
+
+  environment = var.environment
+  region      = var.region
+  zone_name   = var.kops_dns_zone_name
+}
+
 module "kops_iam" {
   source = "./modules/iam"
 
   environment             = var.environment
   region                  = var.region
   state_bucket_prefix     = var.kops_state_bucket_prefix
-  route53_hosted_zone_arn = var.kops_route53_hosted_zone_arn
+  route53_hosted_zone_arn = module.kops_route53.zone_arn
 }
 
 module "kops_s3" {

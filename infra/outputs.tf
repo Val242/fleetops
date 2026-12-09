@@ -42,3 +42,13 @@ output "kops_state_store" {
   description = "S3 URI used as the Kops state store."
   value       = "s3://${module.kops_s3.bucket_name}"
 }
+
+output "kops_dns_zone_id" {
+  description = "ID of the private Route 53 hosted zone for the Kops cluster."
+  value       = module.kops_route53.zone_id
+}
+
+output "kops_dns_zone_name" {
+  description = "DNS name of the private Route 53 hosted zone for the Kops cluster."
+  value       = module.kops_route53.zone_name
+}

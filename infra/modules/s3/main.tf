@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  bucket_name = "${var.bucket_name}"
+  bucket_name = var.bucket_name
 }
 
 resource "aws_s3_bucket" "kops_state" {

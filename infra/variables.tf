@@ -73,8 +73,8 @@ variable "kops_state_bucket_name" {
   default     = "fleetops-kops-state"
 }
 
-variable "kops_route53_hosted_zone_arn" {
-  description = "Optional Route 53 hosted-zone ARN to restrict Kops DNS record changes."
+variable "kops_dns_zone_name" {
+  description = "Private Route 53 DNS zone used by the Kops lab cluster."
   type        = string
-  default     = ""
+  default     = "cluster.k8s.local"
 }

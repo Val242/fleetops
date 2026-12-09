@@ -192,10 +192,22 @@ by Kubernetes worker nodes. Its custom policy follows the current
 [official kOps AWS prerequisites](https://kops.sigs.k8s.io/getting_started/aws/)
 and limits regional operations to the configured AWS region. S3 access is
 limited to buckets beginning with `fleetops-kops-`; use that prefix for the
-kOps state and discovery stores. Before using Route 53 DNS, set
-`kops_route53_hosted_zone_arn` in `infra/terraform.tfvars`; the role can then
-change records only in that hosted zone. DNS write access is not granted while
-the ARN is unset.
+kOps state and discovery stores. Terraform creates a private Route 53 hosted
+zone named `cluster.k8s.local` in the AWS default VPC and scopes the kOps
+management role's DNS write access to that zone. This lab zone is not publicly
+delegated and will not resolve outside the associated VPC. The default VPC must
+exist in the configured AWS region.
+
+Retrieve the zone name and ID with:
+
+```bash
+terraform -chdir=infra output -raw kops_dns_zone_name
+terraform -chdir=infra output -raw kops_dns_zone_id
+```
+
+Use the zone name as the kOps cluster name only with a kOps DNS mode/version
+that supports the lab's private `k8s.local` setup. For production, use a
+registered and delegated domain and follow the current kOps DNS requirements.
 
 After applying Terraform and connecting to the management instance, verify
 instance-profile credentials with:
