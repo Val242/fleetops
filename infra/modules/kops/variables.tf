@@ -38,3 +38,8 @@ variable "key_name" {
   description = "Name of the shared EC2 key pair."
   type        = string
 }
+
+variable "iam_instance_profile" {
+  description = "Instance profile containing the Kops management role."
+  type        = string
+}

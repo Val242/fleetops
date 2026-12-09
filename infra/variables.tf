@@ -1,3 +1,9 @@
+variable "region" {
+  description = "AWS region for the infrastructure and Kops-managed cluster."
+  type        = string
+  default     = "us-east-1"
+}
+
 variable "ubuntu_ami_id" {
   description = "Ubuntu AMI ID available in the selected AWS region."
   type        = string
@@ -53,4 +59,16 @@ variable "kops_instance_name" {
   description = "Name tag for the Kops admin EC2 instance."
   type        = string
   default     = "kops-server"
+}
+
+variable "kops_state_bucket_prefix" {
+  description = "Prefix for S3 bucket names the Kops management role can access."
+  type        = string
+  default     = "fleetops-kops-"
+}
+
+variable "kops_route53_hosted_zone_arn" {
+  description = "Optional Route 53 hosted-zone ARN to restrict Kops DNS record changes."
+  type        = string
+  default     = ""
 }

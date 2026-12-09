@@ -29,11 +29,19 @@ resource "aws_instance" "kops-server" {
   key_name                    = var.key_name
   associate_public_ip_address = true
   vpc_security_group_ids      = [aws_security_group.kops_server.id]
+  iam_instance_profile        = var.iam_instance_profile
 
   root_block_device {
     volume_size = 20
     volume_type = "gp3"
   }
+
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
+  }
+
   tags = {
     Name = var.instance_name
   }

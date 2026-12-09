@@ -186,6 +186,26 @@ Provision and manage the cloud infrastructure required to operate FleetOps:
 - Kubernetes worker capacity.
 - Supporting cloud resources.
 
+The Terraform configuration attaches a dedicated IAM role to the kOps management
+EC2 instance through an instance profile. It is separate from permissions used
+by Kubernetes worker nodes. Its custom policy follows the current
+[official kOps AWS prerequisites](https://kops.sigs.k8s.io/getting_started/aws/)
+and limits regional operations to the configured AWS region. S3 access is
+limited to buckets beginning with `fleetops-kops-`; use that prefix for the
+kOps state and discovery stores. Before using Route 53 DNS, set
+`kops_route53_hosted_zone_arn` in `infra/terraform.tfvars`; the role can then
+change records only in that hosted zone. DNS write access is not granted while
+the ARN is unset.
+
+After applying Terraform and connecting to the management instance, verify
+instance-profile credentials with:
+
+```bash
+aws sts get-caller-identity
+```
+
+The returned ARN should identify the `fleetops-kops-management` assumed role.
+
 ### 7. Monitoring and Operations
 
 - Integrate AWS CloudWatch for application and infrastructure visibility.

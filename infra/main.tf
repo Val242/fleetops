@@ -1,3 +1,12 @@
+module "kops_iam" {
+  source = "./modules/iam"
+
+  environment             = var.environment
+  region                  = var.region
+  state_bucket_prefix     = var.kops_state_bucket_prefix
+  route53_hosted_zone_arn = var.kops_route53_hosted_zone_arn
+}
+
 module "security" {
   source = "./modules/security"
 
@@ -19,10 +28,11 @@ module "jenkins" {
 module "kops" {
   source = "./modules/kops"
 
-  ami_id              = var.ubuntu_ami_id
-  instance_type       = var.kops_instance_type
-  my_ip               = var.my_ip
-  instance_name       = var.kops_instance_name
-  key_name            = aws_key_pair.fleetops.key_name
-  environment         = var.environment
+  ami_id               = var.ubuntu_ami_id
+  instance_type        = var.kops_instance_type
+  my_ip                = var.my_ip
+  instance_name        = var.kops_instance_name
+  key_name             = aws_key_pair.fleetops.key_name
+  environment          = var.environment
+  iam_instance_profile = module.kops_iam.instance_profile_name
 }

@@ -27,3 +27,8 @@ output "kops_security_group_id" {
   description = "Security group ID attached to the Kops admin server."
   value       = module.kops.kops_server_security_group_id
 }
+
+output "kops_management_role_arn" {
+  description = "IAM role ARN attached to the Kops admin server."
+  value       = module.kops_iam.role_arn
+}
