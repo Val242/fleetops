@@ -1,12 +1,17 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { DatabaseService } from '../database/database.service';
+import { CreateDeliveryDto } from './dto/create-delivery.dto';
+import { UpdateDeliveryDto } from './dto/update-delivery.dto';
 
 @Injectable()
 export class DeliveriesService {
   constructor(private readonly prisma: DatabaseService) {}
 
-  create(data: any) {
-    return this.prisma.delivery.create({ data });
+  create(data: CreateDeliveryDto) {
+    return this.prisma.delivery.create({
+      data: data as unknown as Prisma.DeliveryCreateInput,
+    });
   }
 
   findAll() {
@@ -35,9 +40,12 @@ export class DeliveriesService {
     return delivery;
   }
 
-  async update(id: string, data: any) {
+  async update(id: string, data: UpdateDeliveryDto) {
     await this.findOne(id);
-    return this.prisma.delivery.update({ where: { id }, data });
+    return this.prisma.delivery.update({
+      where: { id },
+      data: data,
+    });
   }
 
   async remove(id: string) {

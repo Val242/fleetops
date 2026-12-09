@@ -1,0 +1,91 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        DOCKERHUB_CREDENTIALS = 'dockerhub'
+        DOCKERHUB_REGISTRY = 'https://index.docker.io/v1/'
+        DOCKERHUB_REPOSITORY = 'valy05/fleetops-api'
+    }
+
+    stages {
+        stage('Fetch Code') {
+            steps {
+                git branch: 'main', url: 'https://github.com/Val242/fleetops.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir('fleetops-api') {
+                    sh 'npm ci'
+                }
+            }
+        }
+
+        stage('Lint') {
+            steps {
+                dir('fleetops-api') {
+                    sh 'npx eslint "{src,apps,libs,test}/**/*.ts"'
+                }
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                dir('fleetops-api') {
+                    sh 'npm test -- --runInBand'
+                }
+            }
+        }
+
+        stage('Build Application') {
+            steps {
+                dir('fleetops-api') {
+                    sh 'npm run build'
+                }
+                archiveArtifacts artifacts: 'fleetops-api/dist/**', fingerprint: true
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    dockerImage = docker.build(
+                        "${env.DOCKERHUB_REPOSITORY}:${env.BUILD_NUMBER}",
+                        "-f docker/app/Dockerfile ."
+                    )
+                }
+            }
+        }
+
+        stage('Upload Docker Hub Image') {
+            steps {
+                script {
+                    docker.withRegistry(
+                        env.DOCKERHUB_REGISTRY,
+                        env.DOCKERHUB_CREDENTIALS
+                    ) {
+                        dockerImage.push("${env.BUILD_NUMBER}")
+                        dockerImage.push('latest')
+                    }
+                }
+            }
+        }
+
+        stage('Remove Docker Images') {
+            steps {
+                sh 'docker rmi -f ${DOCKERHUB_REPOSITORY}:${BUILD_NUMBER} ${DOCKERHUB_REPOSITORY}:latest || true'
+            }
+        }
+    }
+
+    post {
+        always {
+            cleanWs()
+        }
+    }
+}

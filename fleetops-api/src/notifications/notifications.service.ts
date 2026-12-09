@@ -1,12 +1,16 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { DatabaseService } from '../database/database.service';
+import { CreateNotificationDto } from './dto/create-notification.dto';
 
 @Injectable()
 export class NotificationsService {
   constructor(private readonly prisma: DatabaseService) {}
 
-  create(data: any) {
-    return this.prisma.notification.create({ data });
+  create(data: CreateNotificationDto) {
+    return this.prisma.notification.create({
+      data: data as unknown as Prisma.NotificationCreateInput,
+    });
   }
 
   findAll() {

@@ -7,7 +7,10 @@ describe('NotificationsService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [NotificationsService, { provide: DatabaseService, useValue: {} }],
+      providers: [
+        NotificationsService,
+        { provide: DatabaseService, useValue: {} },
+      ],
     }).compile();
 
     service = module.get<NotificationsService>(NotificationsService);

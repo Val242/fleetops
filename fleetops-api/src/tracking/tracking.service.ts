@@ -1,12 +1,16 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { DatabaseService } from '../database/database.service';
+import { CreateTrackingDto } from './dto/create-tracking.dto';
 
 @Injectable()
 export class TrackingService {
   constructor(private readonly prisma: DatabaseService) {}
 
-  create(data: any) {
-    return this.prisma.trackingRecord.create({ data });
+  create(data: CreateTrackingDto) {
+    return this.prisma.trackingRecord.create({
+      data: data as unknown as Prisma.TrackingRecordCreateInput,
+    });
   }
 
   findAll() {

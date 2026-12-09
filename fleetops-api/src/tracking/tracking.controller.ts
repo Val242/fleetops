@@ -1,12 +1,13 @@
 import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
 import { TrackingService } from './tracking.service';
+import { CreateTrackingDto } from './dto/create-tracking.dto';
 
 @Controller('tracking')
 export class TrackingController {
   constructor(private readonly trackingService: TrackingService) {}
 
   @Post()
-  create(@Body() data: any) {
+  create(@Body() data: CreateTrackingDto) {
     return this.trackingService.create(data);
   }
 

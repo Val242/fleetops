@@ -12,7 +12,17 @@ import { DatabaseModule } from './database/database.module';
 import { CustomersModule } from './customers/customers.module';
 
 @Module({
-  imports: [AuthModule, UsersModule, VehiclesModule, DriversModule, DeliveriesModule, TrackingModule, NotificationsModule, DatabaseModule, CustomersModule],
+  imports: [
+    AuthModule,
+    UsersModule,
+    VehiclesModule,
+    DriversModule,
+    DeliveriesModule,
+    TrackingModule,
+    NotificationsModule,
+    DatabaseModule,
+    CustomersModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
