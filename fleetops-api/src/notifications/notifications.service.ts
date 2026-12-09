@@ -30,7 +30,7 @@ export class NotificationsService {
     return notification;
   }
 
-  async findByUser(userId: string) {
+  findByUser(userId: string) {
     return this.prisma.notification.findMany({
       where: { userId },
       orderBy: { createdAt: 'desc' },

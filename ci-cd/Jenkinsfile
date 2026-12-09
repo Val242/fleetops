@@ -22,6 +22,7 @@ pipeline {
             steps {
                 dir('fleetops-api') {
                     sh 'npm ci'
+                    sh 'npx prisma generate'
                 }
             }
         }

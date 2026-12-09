@@ -30,7 +30,7 @@ export class TrackingService {
     return record;
   }
 
-  async findByDelivery(deliveryId: string) {
+  findByDelivery(deliveryId: string) {
     return this.prisma.trackingRecord.findMany({
       where: { deliveryId },
       orderBy: { recordedAt: 'desc' },
