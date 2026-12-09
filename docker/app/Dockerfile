@@ -5,6 +5,8 @@ WORKDIR /app
 
 # Install dependencies
 COPY fleetops-api/package*.json ./
+COPY fleetops-api/prisma ./prisma
+COPY fleetops-api/prisma7.config.ts ./
 RUN npm ci
 
 # Copy application source
@@ -25,7 +27,9 @@ ENV NODE_ENV=production
 
 # Install production dependencies
 COPY fleetops-api/package*.json ./
-RUN npm ci --omit=dev
+COPY fleetops-api/prisma ./prisma
+COPY fleetops-api/prisma7.config.ts ./
+RUN npm ci --omit=dev --ignore-scripts
 
 # Copy Prisma schema and generated client
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
