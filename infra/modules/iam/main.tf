@@ -96,8 +96,8 @@ data "aws_iam_policy_document" "kops_management" {
   }
 
   statement {
-    sid       = "PassRolesOnlyToKopsCompute"
-    actions   = ["iam:PassRole"]
+    sid     = "PassRolesOnlyToKopsCompute"
+    actions = ["iam:PassRole"]
     resources = [
       "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:role/nodes.*",
       "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:role/masters.*",

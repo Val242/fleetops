@@ -67,6 +67,12 @@ variable "kops_state_bucket_prefix" {
   default     = "fleetops-kops-"
 }
 
+variable "kops_state_bucket_name" {
+  description = "Project-specific base name for the Kops state bucket."
+  type        = string
+  default     = "fleetops-kops-state"
+}
+
 variable "kops_route53_hosted_zone_arn" {
   description = "Optional Route 53 hosted-zone ARN to restrict Kops DNS record changes."
   type        = string

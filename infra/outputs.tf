@@ -32,3 +32,13 @@ output "kops_management_role_arn" {
   description = "IAM role ARN attached to the Kops admin server."
   value       = module.kops_iam.role_arn
 }
+
+output "kops_state_bucket_name" {
+  description = "S3 bucket name used to store Kops cluster state."
+  value       = module.kops_s3.bucket_name
+}
+
+output "kops_state_store" {
+  description = "S3 URI used as the Kops state store."
+  value       = "s3://${module.kops_s3.bucket_name}"
+}

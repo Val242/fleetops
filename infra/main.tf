@@ -7,6 +7,14 @@ module "kops_iam" {
   route53_hosted_zone_arn = var.kops_route53_hosted_zone_arn
 }
 
+module "kops_s3" {
+  source = "./modules/s3"
+
+  bucket_name = var.kops_state_bucket_name
+  environment = var.environment
+  region      = var.region
+}
+
 module "security" {
   source = "./modules/security"
 

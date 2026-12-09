@@ -206,6 +206,20 @@ aws sts get-caller-identity
 
 The returned ARN should identify the `fleetops-kops-management` assumed role.
 
+Terraform also creates a versioned, encrypted S3 bucket for kOps state. Read its
+state-store URI with:
+
+```bash
+terraform -chdir=infra output -raw kops_state_store
+```
+
+Use that value when initializing or connecting to a kOps cluster:
+
+```bash
+export KOPS_STATE_STORE="$(terraform -chdir=infra output -raw kops_state_store)"
+kops create cluster --state="$KOPS_STATE_STORE" ...
+```
+
 ### 7. Monitoring and Operations
 
 - Integrate AWS CloudWatch for application and infrastructure visibility.
