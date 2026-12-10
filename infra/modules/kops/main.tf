@@ -27,7 +27,7 @@ resource "aws_instance" "kops-server" {
   ami                         = var.ami_id
   instance_type               = var.instance_type
   key_name                    = var.key_name
-  associate_public_ip_address = true
+  # associate_public_ip_address = false
   vpc_security_group_ids      = [aws_security_group.kops_server.id]
   iam_instance_profile        = var.iam_instance_profile
 

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fleetops
+  labels:
+    app: fleetops
+spec:
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+  selector:
+    app: fleetops
+    tier: frontend
+  type: ClusterIP

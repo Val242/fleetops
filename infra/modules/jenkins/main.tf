@@ -2,7 +2,7 @@ resource "aws_instance" "jenkins-server" {
   ami                         = var.ami_id
   instance_type               = var.instance_type
   key_name                    = var.key_name
-  associate_public_ip_address = true
+  # associate_public_ip_address = false
   vpc_security_group_ids      = [var.jenkins_server_security_group_id]
 
   root_block_device {
