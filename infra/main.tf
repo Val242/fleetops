@@ -59,7 +59,7 @@ module "sonar" {
   ami_id                         = var.ubuntu_ami_id
   instance_type                  = var.sonar_instance_type
   sonar_server_security_group_id = module.security.sonar_server_security_group_id
-  instance_name                  = "fleetops-${var.environment}-sonar-server"
+  instance_name                  = "sonar-server"
   key_name                       = "fleetops-${var.environment}-sonar-key"
   environment                    = var.environment
   app_public_key_path            = var.app_public_key_path

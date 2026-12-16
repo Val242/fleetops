@@ -38,7 +38,26 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 dir('fleetops-api') {
-                    sh 'npm test -- --runInBand'
+                    sh 'npm test -- --runInBand --coverage'
+                }
+            }
+        }
+
+        stage('Sonar Code analysis') {
+            environment {
+                scannerHome = tool 'sonar8.5'
+            }
+            steps {
+                withSonarQubeEnv('sonarserver') {
+                    sh '''${scannerHome}/bin/sonar-scanner \
+                        -Dsonar.projectKey=fleetops \
+                        -Dsonar.projectName=FleetOps \
+                        -Dsonar.projectVersion=1.0.0 \
+                        -Dsonar.sources=fleetops-api/src \
+                        -Dsonar.tests=fleetops-api/src,fleetops-api/test \
+                        -Dsonar.test.inclusions=**/*.spec.ts,**/*.e2e-spec.ts \
+                        -Dsonar.typescript.lcov.reportPaths=fleetops-api/coverage/lcov.info \
+                        -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**,**/*.spec.ts'''
                 }
             }
         }
