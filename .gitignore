@@ -41,6 +41,7 @@ fleetops-key.*
 
 # Terraform
 .terraform/
+.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfvars
