@@ -45,7 +45,7 @@ pipeline {
 
         stage('Sonar Code analysis') {
             environment {
-                scannerHome = tool 'sonar8.5'
+                scannerHome = tool 'sonar8.0'
             }
             steps {
                 withSonarQubeEnv('sonarserver') {
