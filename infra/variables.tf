@@ -49,6 +49,12 @@ variable "jenkins_instance_name" {
   default     = "jenkins-server"
 }
 
+variable "sonar_instance_type" {
+  description = "EC2 instance type for the SonarQube server."
+  type        = string
+  default     = "c7i-flex.large"
+}
+
 variable "kops_instance_type" {
   description = "EC2 instance type for the Kops admin server."
   type        = string

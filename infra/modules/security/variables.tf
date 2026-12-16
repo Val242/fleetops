@@ -14,6 +14,12 @@ variable "security_group_name" {
   default     = "fleetops-jenkins-sg"
 }
 
+variable "sonar_security_group_name" {
+  description = "Name assigned to the FleetOps SonarQube security group."
+  type        = string
+  default     = "fleetops-sonar-sg"
+}
+
 variable "environment" {
   description = "Environment tag applied to the security group."
   type        = string

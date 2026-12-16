@@ -13,6 +13,21 @@ output "jenkins_security_group_id" {
   value       = module.security.jenkins_server_security_group_id
 }
 
+output "sonar_instance_id" {
+  description = "ID of the FleetOps SonarQube server."
+  value       = module.sonar.instance_id
+}
+
+output "sonar_public_ip" {
+  description = "Public IPv4 address of the FleetOps SonarQube server."
+  value       = module.sonar.public_ip
+}
+
+output "sonar_security_group_id" {
+  description = "Security group ID attached to the FleetOps SonarQube server."
+  value       = module.security.sonar_server_security_group_id
+}
+
 output "kops_instance_id" {
   description = "ID of the Kops admin EC2 instance."
   value       = module.kops.kops_server_instance_id
